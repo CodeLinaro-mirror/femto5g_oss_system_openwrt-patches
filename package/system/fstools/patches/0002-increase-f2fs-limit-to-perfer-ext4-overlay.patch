@@ -1,0 +1,27 @@
+From 2daa5258da4f207c12c6f006b4d620b82aeb1ed9 Mon Sep 17 00:00:00 2001
+From: Ning Wan <quic_nwan@quicinc.com>
+Date: Sun, 25 Jun 2023 19:45:28 -0400
+Subject: [PATCH] rootdisk: increase f2fs limit to perfer ext4 overlay
+
+Change-Id: I90fb4efe47f510b62bdbe14b2ce7c8e76d0fd4bd
+Signed-off-by: Ning Wan <quic_nwan@quicinc.com>
+---
+ libfstools/rootdisk.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libfstools/rootdisk.c b/libfstools/rootdisk.c
+index b116eeb..6278846 100644
+--- a/libfstools/rootdisk.c
++++ b/libfstools/rootdisk.c
+@@ -30,7 +30,7 @@
+ #include <linux/loop.h>
+ 
+ #define ROOTDEV_OVERLAY_ALIGN	(64ULL * 1024ULL)
+-#define F2FS_MINSIZE		(150ULL * 1024ULL * 1024ULL)
++#define F2FS_MINSIZE		(15000ULL * 1024ULL * 1024ULL)
+ 
+ struct squashfs_super_block {
+ 	uint32_t s_magic;
+-- 
+2.17.1
+
