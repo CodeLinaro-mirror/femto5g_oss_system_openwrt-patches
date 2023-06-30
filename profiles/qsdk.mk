@@ -451,3 +451,22 @@ define Profile/QSDK_16M/Description
 endef
 
 $(eval $(call Profile,QSDK_16M))
+
+define Profile/QSDK_fsm
+	NAME:=Qualcomm Technologies, Inc SDK FSM Profile
+	PACKAGES:=$(STORAGE) openssl-util ethtool i2c-tools tcpdump \
+		pm-utils ip-full iputils-tracepath iputils-tracepath6 \
+		conntrack iperf sysstat file qrtr kmod-qca-nss-dp \
+		kmod-qca-nss-drv -kmod-qca-nss-gmac \
+		$(FAILSAFE)
+
+endef
+
+#	$(HW_CRYPTO) $(QCA_RFS)
+
+define Profile/QSDK_fsm/Description
+	QSDK FSM package set configuration.
+	Enables wifi open source packages
+endef
+
+$(eval $(call Profile,QSDK_fsm))
