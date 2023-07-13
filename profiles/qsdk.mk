@@ -466,7 +466,22 @@ endef
 
 define Profile/QSDK_fsm/Description
 	QSDK FSM package set configuration.
-	Enables wifi open source packages
+	Enables essential open source packages
 endef
 
 $(eval $(call Profile,QSDK_fsm))
+
+define Profile/QSDK_fsmUboot
+	NAME:=Qualcomm Technologies, Inc SDK FSM Uboot Profile
+	PACKAGES:=$(STORAGE)
+
+endef
+
+#	$(HW_CRYPTO) $(QCA_RFS)
+
+define Profile/QSDK_fsmUboot/Description
+	QSDK FSM u-boot package set configuration.
+	Enables essential open source packages
+endef
+
+$(eval $(call Profile,QSDK_fsmUboot))
