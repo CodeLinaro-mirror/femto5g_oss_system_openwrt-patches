@@ -458,11 +458,12 @@ define Profile/QSDK_fsm
 		pm-utils ip-full iputils-tracepath iputils-tracepath6 \
 		conntrack iperf sysstat file qrtr kmod-qca-nss-dp \
 		kmod-qca-nss-drv -kmod-qca-nss-gmac \
+		kmod-qca-nss-sfe kmod-qca-nss-ppe $(NSS_CRYPTO) qca-nss-fw-eip \
+		$(NSS_PPE) $(AQ_PHY) $(IPSEC) -openswan kmod-qca-nss-ecm-fsm \
+		$(HW_CRYPTO) \
 		$(FAILSAFE)
 
 endef
-
-#	$(HW_CRYPTO) $(QCA_RFS)
 
 define Profile/QSDK_fsm/Description
 	QSDK FSM package set configuration.
@@ -476,8 +477,6 @@ define Profile/QSDK_fsmUboot
 	PACKAGES:=$(STORAGE)
 
 endef
-
-#	$(HW_CRYPTO) $(QCA_RFS)
 
 define Profile/QSDK_fsmUboot/Description
 	QSDK FSM u-boot package set configuration.
