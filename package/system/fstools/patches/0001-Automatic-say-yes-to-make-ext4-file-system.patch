@@ -28,7 +28,7 @@ index 5a6dcb9..c80dddd 100644
  #include "volume.h"
  
 -#define F2FS_MINSIZE		(100ULL * 1024ULL * 1024ULL)
-+#define F2FS_MINSIZE		(150ULL * 1024ULL * 1024ULL)
++#define F2FS_MINSIZE		(15000ULL * 1024ULL * 1024ULL)
  
  int read_uint_from_file(char *dirname, char *filename, unsigned int *i);
  char *read_string_from_file(const char *dirname, const char *filename, char *buf, size_t bufsz);
@@ -39,7 +39,7 @@ index 5a6dcb9..c80dddd 100644
  
  #define ROOTDEV_OVERLAY_ALIGN	(64ULL * 1024ULL)
 -#define F2FS_MINSIZE		(100ULL * 1024ULL * 1024ULL)
-+#define F2FS_MINSIZE		(150ULL * 1024ULL * 1024ULL)
++#define F2FS_MINSIZE		(15000ULL * 1024ULL * 1024ULL)
  
  struct squashfs_super_block {
  	uint32_t s_magic;

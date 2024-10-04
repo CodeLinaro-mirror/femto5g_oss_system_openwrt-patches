@@ -1,0 +1,44 @@
+From 28609af56f8bf6eeb2d2c70a496f308c0f758e9f Mon Sep 17 00:00:00 2001
+From: Jainuddin Shaik <quic_jshaik@quicinc.com>
+Date: Tue, 5 Nov 2024 11:29:31 +0530
+Subject: [PATCH] firewall4: Allow scp and ssh connections
+
+Signed-off-by: Jainuddin Shaik <quic_jshaik@quicinc.com>
+---
+ root/etc/config/firewall | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/root/etc/config/firewall b/root/etc/config/firewall
+index 17336a5..b28544b 100644
+--- a/root/etc/config/firewall
++++ b/root/etc/config/firewall
+@@ -18,9 +18,9 @@ config zone
+ 	option name		wan
+ 	list   network		'wan'
+ 	list   network		'wan6'
+-	option input		REJECT
++	option input		ACCEPT
+ 	option output		ACCEPT
+-	option forward		REJECT
++	option forward		ACCEPT
+ 	option masq		1
+ 	option mtu_fix		1
+ 
+@@ -54,6 +54,14 @@ config rule
+ 	option family		ipv4
+ 	option target		ACCEPT
+ 
++# Allow SSH and SCP connections
++config rule
++	option name		'Allow-SSH-SCP-22'
++	option src		'wan'
++	option dest_port	'22'
++	option target		'ACCEPT'
++	option proto		'tcp'
++
+ # Allow DHCPv6 replies
+ # see https://github.com/openwrt/openwrt/issues/5066
+ config rule
+-- 
+2.17.1
+
